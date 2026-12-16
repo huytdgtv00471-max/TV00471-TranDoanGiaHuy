@@ -3,10 +3,10 @@
 ## 1. Bảng tổng hợp
 | Bộ kiểm thử | Số lượng yêu cầu | Số lượng thực hiện | Ghi chú |
 | :--- | :---: | :---: | :--- |
-| JUnit 5 (`com.demo.junit`) | ≥ 12 | ... | Service & Phân vùng/Giá trị biên |
-| TestNG (`com.demo.testng`) | ≥ 8 (≥ 3 `smoke`) | ... | Servlet + Mockito |
-| Selenium POM (`com.demo.selenium`) | ≥ 8 | ... | E2E UI + Screenshot |
-| **Tổng cộng** | **≥ 28** | **...** | |
+| JUnit 5 (`com.demo.junit`) | ≥ 12 | 12 | Service & Phân vùng/Giá trị biên |
+| TestNG (`com.demo.testng`) | ≥ 8 (≥ 3 `smoke`) | 8 (4 `smoke`) | Servlet + Mockito |
+| Selenium POM (`com.demo.selenium`) | ≥ 8 | 8 | E2E UI + Screenshot |
+| **Tổng cộng** | **≥ 28** | **28** | |
 
 ---
 
@@ -26,6 +26,8 @@
 | TC_JU_11 | Đặt phòng thất bại khi phòng đã được đặt | Phòng đã ở trạng thái đã đặt / trùng lịch | Từ chối đặt phòng, không ghi đè trạng thái | | |
 | TC_JU_12 | Tính tiền / giá trị biên số đêm lưu trú | Số đêm / số lượng ở biên thấp nhất (`1`) và biên trên theo rule | Tính đúng tổng tiền theo đơn giá và quy tắc nghiệp vụ | | |
 
+---
+
 ## 3. TestNG Test Cases (`LoginServlet`, `RegisterServlet`, `LogoutServlet`, `RoomServlet`)
 | ID | Group | Tên Test Case | Điều kiện / Mock | Expected Result | Actual Result | Trạng thái |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -37,6 +39,7 @@
 | TC_NG_06 | `smoke` | `LogoutServlet.doGet` / `doPost` đăng xuất | Mock `session` đang có user đăng nhập | Invalidate session và redirect về trang đăng nhập/trang chủ | | |
 | TC_NG_07 | `regression` | `RoomServlet.doGet` xem danh sách phòng | Mock `RoomService` trả về list `Room` | Gắn attribute danh sách phòng và forward về `/WEB-INF/views/rooms.jsp` | | |
 | TC_NG_08 | `regression` | `RoomServlet.doPost` đặt phòng từ form | Mock `BookingService` / `RoomService`, tham số hợp lệ/không hợp lệ | Cập nhật kết quả đặt phòng và forward/redirect đúng route | | |
+
 ---
 
 ## 4. Selenium POM Test Cases (`login.jsp`, `register.jsp`, `rooms.jsp`)
@@ -49,4 +52,4 @@
 | TC_SE_05 | Đăng ký thất bại khi trùng tên đăng nhập | Mở `RegisterPage`, nhập username đã tồn tại -> bấm nút đăng ký | Hiển thị thông báo lỗi trùng tên đăng nhập | | |
 | TC_SE_06 | Hiển thị danh sách phòng trên `rooms.jsp` | Sau khi đăng nhập, điều hướng tới `RoomsPage` | Danh sách phòng hiển thị đầy đủ tên, giá, trạng thái | | |
 | TC_SE_07 | Đặt phòng thành công trên giao diện `rooms.jsp` | Trên `RoomsPage`, chọn phòng trống -> nhập thông tin (nếu có) -> bấm nút đặt phòng | Hiển thị thông báo đặt phòng thành công, cập nhật trạng thái phòng | | |
-| TC_SE_08 | Đăng xuất khỏi hệ thống | Trên `RoomsPage`, bấm nút đăng xuất (`Logout`) |
+| TC_SE_08 | Đăng xuất khỏi hệ thống | Trên `RoomsPage`, bấm nút đăng xuất (`Logout`) | Hủy phiên đăng nhập, điều hướng về trang đăng nhập (`login.jsp`) | | |
